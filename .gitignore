@@ -1,0 +1,7 @@
+.env
+.env.local
+vendor/
+var/log/*
+var/mails/*
+!var/log/.gitkeep
+!var/mails/.gitkeep

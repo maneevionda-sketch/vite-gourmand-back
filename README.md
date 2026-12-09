@@ -1,0 +1,148 @@
+# Vite & Gourmand - back-end
+
+C'est la partie cachée du site. Elle envoie les données au front.
+C'est pour le traiteur Julie et José, à Bordeaux.
+
+## Liens
+
+| Quoi              | Lien          |
+| ----------------- | ------------- |
+| API en ligne      | _à compléter_ |
+| Site en ligne     | _à compléter_ |
+| Dépôt front-end   | https://github.com/maneevionda-sketch/vite-gourmand-front.git                     |
+| Gestion de projet | _à compléter_ |
+| Maquette Figma    | https://www.figma.com/proto/ZkJjnfrUHe1b76mjhjsjln/Vite---Gourmand?node-id=3311-2 |
+
+## Git
+
+| Branche     | Elle sert à quoi    |
+| ----------- | ------------------- |
+| main        | Version finale      |
+| develop     | Version qu'on teste |
+| feature/... | Une nouveauté       |
+
+Je fais comme ça :
+1. Je me mets sur develop
+2. Je crée ma branche feature/...
+3. Je code et je teste
+4. Je fusionne dans develop
+5. Quand develop est bien testée, je fusionne dans main
+6. Je supprime ma branche feature/...
+
+Jamais feature/... directement dans main.
+
+## Avec quoi c'est fait
+
+| Outil     | Pourquoi                                       |
+| --------- | ---------------------------------------------- |
+| PHP + PDO | Pour coder l'API                               |
+| MySQL     | Pour les menus, plats, commandes, utilisateurs |
+| MongoDB   | Pour les stats des commandes                   |
+| PHPMailer | Pour envoyer les mails                         |
+| Docker    | Pour avoir les mêmes bases partout             |
+
+## Lancer en local
+
+| Étape | On fait quoi                    |
+| ----- | ------------------------------- |
+| 1     | cp .env.example .env            |
+| 2     | composer install                |
+| 3     | docker compose up -d            |
+| 4     | php bin/sync-mongo.php          |
+| 5     | php -S localhost:8000 -t public |
+
+API sur : http://localhost:8000/api
+Le fichier .env n'est jamais sur Git.
+
+## Le fichier .env
+
+| Variable     | Elle sert à quoi                 |
+| ------------ | -------------------------------- |
+| DB_*         | Pour MySQL                       |
+| MONGO_*      | Pour MongoDB                     |
+| CORS_ORIGIN  | Adresse du front                 |
+| MAIL_MODE    | log en local, smtp en production |
+| SMTP_*       | Pour les mails                   |
+
+## Base de données
+
+| Fichier        | Il sert à quoi            |
+| -------------- | ------------------------- |
+| sql/schema.sql | Crée les tables           |
+| sql/data.sql   | Met les données de départ |
+
+## Comptes de test
+
+| Rôle                  | Email                    | Mot de passe         |
+| --------------------- | ------------------------ | -------------------- |
+| Administrateur (José) | admin@vite-gourmand.fr   | Admin!2026-vg        |
+| Employé (Camille)     | employe@vite-gourmand.fr | Employe!2026-vg      |
+| Utilisateur (Sophie)  | client@vite-gourmand.fr  | Client!2026-vg       |
+
+
+Le compte admin ne se crée pas sur le site, seulement avec :
+php bin/create-admin.php
+
+## Dossiers
+
+| Dossier          | Il y a quoi                                     |
+| ---------------- | ----------------------------------------------- |
+| public/          | Le point d'entrée                               |
+| src/routes.php   | Les routes                                      |
+| src/Core/        | Base de données, sécurité, mails                |
+| src/Controllers/ | Auth, Catalogue, Commande, Avis, Contact, Admin |
+| sql/             | schema.sql + data.sql                           |
+| bin/             | sync-mongo.php, create-admin.php                |
+
+## Règles
+
+| Règle              | C'est quoi                                                      |
+| ------------------ | --------------------------------------------------------------- |
+| Inscription        | Le rôle est toujours « utilisateur »                            |
+| Mot de passe       | 10 caractères, majuscule, minuscule, chiffre, caractère spécial |
+| Prix               | Toujours recalculé par le serveur                               |
+| Réduction          | -10 % si 5 personnes de plus que le minimum                     |
+| Livraison          | Gratuite à Bordeaux, sinon 5 € + 0,59 €/km                      |
+| Client             | Peut modifier / annuler tant que c'est « en attente »           |
+| Employé            | Change les statuts dans l'ordre                                 |
+| Annulation employé | Mode de contact + motif obligatoires                            |
+| Mails              | Retour de matériel, commande terminée, annulation               |
+
+## Sécurité
+
+| Point               | C'est quoi |
+| ------------------- | ------------------------------------ |
+| Requêtes SQL        | Préparées partout                    |
+| Mots de passe       | Hachés, jamais en clair              |
+| Rôles               | Vérifiés sur chaque route            |
+| Force brute         | 5 erreurs en 15 min = blocage        |
+| Mot de passe oublié | Lien valable 1 heure, une seule fois |
+| Secrets             | Dans .env, jamais sur Git            |
+
+## Tester
+
+| Étape | On fait quoi                         |
+| ----- | ------------------------------------ |
+| 1     | curl http://localhost:8000/api/menus |
+
+## Déploiement
+
+| Étape | On fait quoi                                |
+|  ---  | ------------------------------------------- |
+| 1     | Créer MySQL, importer schema.sql + data.sql |
+| 2     | Créer MongoDB                               |
+| 3     | Remplir les variables sur l'hébergeur       |
+| 4     | Déployer, composer install --no-dev         |
+| 5     | Créer le compte admin                       |
+| 6     | Tester l'API en ligne                       |
+
+Hébergeur : _à compléter_
+
+## Documents
+
+| Document                   | C'est quoi                                             |
+| ---------------------------|------------------------------------------------------- |
+| Manuel d'utilisation (PDF) | Comment utiliser le site + comptes de test             |
+| Charte graphique (PDF)     | Couleurs, polices, maquettes (3 ordinateur + 3 mobile) |
+| Gestion de projet          | Organisation du projet                                 |
+| Documentation technique    | Choix techniques, MCD, diagrammes, déploiement         |

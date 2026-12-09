@@ -1,0 +1,22 @@
+# bases de données de dev (MySQL + MongoDB) : docker compose up -d
+# le schéma et les données sont importés au 1er démarrage de MySQL
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: vite_gourmand
+      MYSQL_USER: vg_user
+      MYSQL_PASSWORD: change-me
+      MYSQL_ROOT_PASSWORD: root-change-me
+    ports: ["3306:3306"]
+    volumes:
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/1-schema.sql:ro
+      - ./sql/data.sql:/docker-entrypoint-initdb.d/2-data.sql:ro
+      - mysql_data:/var/lib/mysql
+  mongo:
+    image: mongo:7
+    ports: ["27017:27017"]
+    volumes: [mongo_data:/data/db]
+volumes:
+  mysql_data:
+  mongo_data:
