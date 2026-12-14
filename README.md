@@ -73,11 +73,11 @@ Le fichier .env n'est jamais sur Git.
 
 ## Comptes de test
 
-| Rôle                  | Email                    | Mot de passe         |
-| --------------------- | ------------------------ | -------------------- |
-| Administrateur (José) | admin@vite-gourmand.fr   | Admin!2026-vg        |
-| Employé (Camille)     | employe@vite-gourmand.fr | Employe!2026-vg      |
-| Utilisateur (Sophie)  | client@vite-gourmand.fr  | Client!2026-vg       |
+| Rôle                  | Email                    |
+| --------------------- | ------------------------ |
+| Administrateur (José) | admin@vite-gourmand.fr   |
+| Employé (Camille)     | employe@vite-gourmand.fr |
+| Utilisateur (Sophie)  | client@vite-gourmand.fr  |
 
 
 Le compte admin ne se crée pas sur le site, seulement avec :
@@ -93,6 +93,21 @@ php bin/create-admin.php
 | src/Controllers/ | Auth, Catalogue, Commande, Avis, Contact, Admin |
 | sql/             | schema.sql + data.sql                           |
 | bin/             | sync-mongo.php, create-admin.php                |
+
+
+## Routes
+
+| Route | Elle sert à quoi                                    |
+| -------------------------------- | ------------------------ |
+| POST /auth/register, /auth/login | S'inscrire, se connecter |
+| GET /menus                       | Voir les menus           |
+| GET /menus/:id                   | Voir un menu             |
+| POST /commandes                  | Commander                |
+| GET /commandes/mes               | Voir mes commandes       |
+| POST /avis                       | Donner un avis           |
+| POST /contact                    | Envoyer un message       |
+| GET /admin/stats/menus           | Voir le graphique        |
+
 
 ## Règles
 
