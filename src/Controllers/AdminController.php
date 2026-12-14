@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Controllers;
@@ -27,6 +28,8 @@ final class AdminController
     {
         Auth::exiger($r, ['admin']);
         $email = Validator::email($r->body['email'] ?? null) ?? throw new HttpException(400, 'Email invalide.');
+        $prenom = Validator::str($r->body['prenom'] ?? null, 2, 100) ?? throw new HttpException(400, 'Prénom invalide.');
+        $nom = Validator::str($r->body['nom'] ?? null, 2, 100) ?? throw new HttpException(400, 'Nom invalide.');
         if (!Validator::password($r->body['password'] ?? null)) {
             throw new HttpException(400, 'Mot de passe trop faible.');
         }
@@ -35,14 +38,13 @@ final class AdminController
         }
         $role = Db::one("SELECT id FROM role WHERE libelle = 'employe'");
         $id = Db::insert(
-            "INSERT INTO utilisateur (email, password_hash, nom, prenom, gsm, adresse, cp, ville, pays, role_id, actif) VALUES (?, ?, '', '', '', '', '', '', 'France', ?, 1)",
-            [$email, password_hash($r->body['password'], PASSWORD_DEFAULT), $role['id']]
+            "INSERT INTO utilisateur (email, password_hash, nom, prenom, gsm, adresse, cp, ville, pays, role_id, actif) VALUES (?, ?, ?, ?, '', '', '', '', 'France', ?, 1)",
+            [$email, password_hash($r->body['password'], PASSWORD_DEFAULT), $nom, $prenom, $role['id']]
         );
         //le mot de passe n'est volontairement PAS dans le mail
-        Mailer::send($email, 'Votre compte Vite & Gourmand', "Bonjour,\n\nUn compte employé vient d'être créé pour vous (identifiant : $email).\nPour obtenir votre mot de passe, rapprochez-vous de l'administrateur.\n\nJulie et José");
-        return new Res(['id' => $id, 'email' => $email, 'role' => 'employe', 'actif' => true], 201);
+        Mailer::send($email, 'Votre compte Vite & Gourmand', "Bonjour $prenom,\n\nUn compte employé vient d'être créé pour vous (identifiant : $email).\nPour obtenir votre mot de passe, rapprochez-vous de l'administrateur.\n\nJulie et José");
+        return new Res(['id' => $id, 'nom' => $nom, 'prenom' => $prenom, 'email' => $email, 'role' => 'employe', 'actif' => true], 201);
     }
-
     //désactive / réactive un compte employé (départ de l'entreprise)
     public function majEmploye(Request $r, array $m): Res
     {
@@ -61,7 +63,7 @@ final class AdminController
         return new Res(['id' => $id, 'actif' => $actif]);
     }
 
-    //nombre de commandes par menu : les chiffres viennent de MongoDB
+    //nombre de commandes par menu , les chiffres viennent de MongoDB
     public function statsMenus(Request $r): Res
     {
         Auth::exiger($r, ['admin']);
