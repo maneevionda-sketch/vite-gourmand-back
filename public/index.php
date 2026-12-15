@@ -12,6 +12,7 @@ require_once __DIR__ . '/../vendor/autoload.php';
 //CORS :(CORS_ORIGIN) appelle l'API 
 $origine = $_SERVER['HTTP_ORIGIN'] ?? '';
 $autorise = rtrim(getenv('CORS_ORIGIN') ?: Env::get('CORS_ORIGIN', 'http://localhost:3000'), '/');
+header('X-Debug-Cors: [' . $autorise . ']');
 if ($origine !== '' && $origine === $autorise) {
     header('Access-Control-Allow-Origin: ' . $origine);
     header('Access-Control-Allow-Credentials: true');
