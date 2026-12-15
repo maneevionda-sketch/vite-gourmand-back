@@ -9,6 +9,21 @@ use App\Core\Res;
 
 require_once __DIR__ . '/../vendor/autoload.php';
 
+//CORS :(CORS_ORIGIN) appelle l'API 
+$origine = $_SERVER['HTTP_ORIGIN'] ?? '';
+$autorise = rtrim(getenv('CORS_ORIGIN') ?: Env::get('CORS_ORIGIN', 'http://localhost:3000'), '/');
+if ($origine !== '' && $origine === $autorise) {
+    header('Access-Control-Allow-Origin: ' . $origine);
+    header('Access-Control-Allow-Credentials: true');
+    header('Access-Control-Allow-Headers: Content-Type, Authorization');
+    header('Access-Control-Allow-Methods: GET, POST, PUT, PATCH, DELETE, OPTIONS');
+    header('Vary: Origin');
+}
+if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
+    http_response_code(204);
+    exit;
+}
+
 Env::load(__DIR__ . '/../.env');
 date_default_timezone_set('Europe/Paris');
 //jamais d'erreur PHP affichée au client (les détails vont dans var/log/app.log)
