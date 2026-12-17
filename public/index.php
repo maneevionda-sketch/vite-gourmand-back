@@ -8,8 +8,18 @@ use App\Core\Request;
 use App\Core\Res;
 
 require_once __DIR__ . '/../vendor/autoload.php';
+Env::load(__DIR__ . '/../.env');
+date_default_timezone_set('Europe/Paris');
+// jamais d'erreur PHP affichée au client (les détails vont dans les logs)
+ini_set('display_errors', '0');
 
-//CORS :(CORS_ORIGIN) appelle l'API 
+// en-têtes de sécurité
+header('Content-Type: application/json; charset=utf-8');
+header('X-Content-Type-Options: nosniff');
+header('Cache-Control: no-store');
+header('Referrer-Policy: no-referrer');
+
+// CORS ,seul le front autorisé (CORS_ORIGIN) peut appeler l'API
 $origine = $_SERVER['HTTP_ORIGIN'] ?? '';
 $autorise = rtrim(getenv('CORS_ORIGIN') ?: Env::get('CORS_ORIGIN', 'http://localhost:3000'), '/');
 if ($origine !== '' && $origine === $autorise) {
@@ -23,31 +33,6 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
     http_response_code(204);
     exit;
 }
-
-Env::load(__DIR__ . '/../.env');
-date_default_timezone_set('Europe/Paris');
-//jamais d'erreur PHP affichée au client (les détails vont dans var/log/app.log)
-ini_set('display_errors', '0');
-
-//en-têtes de sécurité + CORS (seul le front autorisé peut appeler l'API)
-header('Content-Type: application/json; charset=utf-8');
-header('X-Content-Type-Options: nosniff');
-header('Cache-Control: no-store');
-header('Referrer-Policy: no-referrer');
-
-$origine = $_SERVER['HTTP_ORIGIN'] ?? '';
-if ($origine !== '' && $origine === Env::get('CORS_ORIGIN', 'http://localhost:3000')) {
-    header('Access-Control-Allow-Origin: ' . $origine);
-    header('Access-Control-Allow-Credentials: true');
-    header('Access-Control-Allow-Headers: Content-Type, Authorization');
-    header('Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS');
-    header('Vary: Origin');
-}
-if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
-    http_response_code(204);
-    exit;
-}
-
 try {
     $req = Request::capture();
     $router = require_once __DIR__ . '/../src/routes.php';
