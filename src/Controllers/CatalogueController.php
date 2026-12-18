@@ -5,6 +5,7 @@ namespace App\Controllers;
 
 use App\Core\Auth;
 use App\Core\Db;
+use App\Core\Env;
 use App\Core\HttpException;
 use App\Core\Request;
 use App\Core\Res;
@@ -148,21 +149,46 @@ final class CatalogueController
         ];
     }
 
+    //contenu binaire d'une photo : deja en base, sinon lu dans le dossier d'upload
+    private function imageBlob(string $fichier, array $existantes): array
+    {
+        if (!empty($existantes[$fichier][0])) {
+            return $existantes[$fichier];
+        }
+        $dossiers = [Env::get('UPLOAD_DIR', ''), __DIR__ . '/../../../vite-gourmand-front/assets/images'];
+        foreach ($dossiers as $dossier) {
+            if ($dossier === '') {
+                continue;
+            }
+            $chemin = rtrim($dossier, '/\\') . '/' . basename($fichier);
+            if (is_file($chemin)) {
+                $mime = (new \finfo(FILEINFO_MIME_TYPE))->file($chemin);
+                return [file_get_contents($chemin), $mime ?: null];
+            }
+        }
+        return [null, null];
+    }
+
     private function enregistrerMenu(?int $id, array $d): int
     {
         $pdo = Db::pdo();
         $pdo->beginTransaction();
         try {
+            $existantes = [];
             $valeurs = [$d['titre'], $d['description'], $d['min'], $d['prix'], $d['stock'], $d['delai'], $d['conditions'], $d['theme_id'], $d['regime_id']];
             if ($id === null) {
                 $id = Db::insert('INSERT INTO menu (titre, description, nombre_personne_minimum, prix, quantite_restante, delai_jours, conditions, theme_id, regime_id) VALUES (?,?,?,?,?,?,?,?,?)', $valeurs);
             } else {
                 Db::run('UPDATE menu SET titre=?, description=?, nombre_personne_minimum=?, prix=?, quantite_restante=?, delai_jours=?, conditions=?, theme_id=?, regime_id=? WHERE id=?', [...$valeurs, $id]);
+                foreach (Db::all('SELECT fichier, contenu, mime FROM menu_image WHERE menu_id = ?', [$id]) as $img) {
+                    $existantes[$img['fichier']] = [$img['contenu'], $img['mime']];
+                }
                 Db::run('DELETE FROM menu_image WHERE menu_id = ?', [$id]);
                 Db::run('DELETE FROM menu_plat WHERE menu_id = ?', [$id]);
             }
             foreach ($d['images'] as $pos => $fichier) {
-                Db::run('INSERT INTO menu_image (menu_id, fichier, position) VALUES (?,?,?)', [$id, $fichier, $pos]);
+                [$contenu, $mime] = $this->imageBlob($fichier, $existantes);
+                Db::runImage('INSERT INTO menu_image (menu_id, fichier, position, mime, contenu) VALUES (?,?,?,?,?)', [$id, $fichier, $pos, $mime], $contenu);
             }
             foreach ($d['plat_ids'] as $platId) {
                 Db::run('INSERT INTO menu_plat (menu_id, plat_id) VALUES (?,?)', [$id, $platId]);

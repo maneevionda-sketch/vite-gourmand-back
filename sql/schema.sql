@@ -98,6 +98,8 @@ CREATE TABLE IF NOT EXISTS menu_image (
     id INT AUTO_INCREMENT PRIMARY KEY,
     menu_id INT NOT NULL,
     fichier VARCHAR(150) NOT NULL,
+    contenu MEDIUMBLOB NULL,
+    mime VARCHAR(50) NULL,
     position INT NOT NULL DEFAULT 0,
     FOREIGN KEY (menu_id) REFERENCES menu(id) ON DELETE CASCADE
 ) ENGINE=InnoDB;

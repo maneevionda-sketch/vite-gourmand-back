@@ -48,6 +48,18 @@ final class Db
         return (int) self::pdo()->lastInsertId();
     }
 
+    //insertion d'une image en BLOB (contenu binaire lie en PARAM_LOB)
+    public static function runImage(string $sql, array $params, ?string $contenu): PDOStatement
+    {
+        $stmt = self::pdo()->prepare($sql);
+        foreach ($params as $k => $v) {
+            $stmt->bindValue($k + 1, $v);
+        }
+        $stmt->bindValue(count($params) + 1, $contenu, $contenu === null ? PDO::PARAM_NULL : PDO::PARAM_LOB);
+        $stmt->execute();
+        return $stmt;
+    }
+
     //placeholders (?, ?, ?) pour un IN (...)
     public static function marques(array $valeurs): string
     {
