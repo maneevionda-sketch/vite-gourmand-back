@@ -5,12 +5,12 @@ C'est pour le traiteur Julie et José, à Bordeaux.
 
 ## Liens
 
-| Quoi              | Lien          |
-| ----------------- | ------------- |
-| API en ligne      | _à compléter_ |
-| Site en ligne     | _à compléter_ |
+| Quoi              | Lien                                                                              |
+| ----------------- | --------------------------------------------------------------------------------- |
+| API en ligne      | https://vite-gourmand-back-production.up.railway.app                              |
+| Site en ligne     | https://vite-gourmand-front-six.vercel.app                                        |
 | Dépôt front-end   | https://github.com/maneevionda-sketch/vite-gourmand-front.git                     |
-| Gestion de projet | _à compléter_ |
+| Gestion de projet | https://trello.com/b/Pbu2uLdf/developpement-du-site-vite-gourmand                 |
 | Maquette Figma    | https://www.figma.com/proto/ZkJjnfrUHe1b76mjhjsjln/Vite---Gourmand?node-id=3311-2 |
 
 ## Git
@@ -66,10 +66,11 @@ Le fichier .env n'est jamais sur Git.
 
 ## Base de données
 
-| Fichier        | Il sert à quoi            |
-| -------------- | ------------------------- |
-| sql/schema.sql | Crée les tables           |
-| sql/data.sql   | Met les données de départ |
+| Fichier        | Il sert à quoi                                         |
+| -------------- | ------------------------------------------------------ |
+| sql/schema.sql | Crée les tables                                        |
+| sql/data.sql   | Met les données de départ                              |
+| menu_image     | Photos des menus en BLOB, servies par public/image.php |
 
 ## Comptes de test
 
@@ -93,6 +94,7 @@ php bin/create-admin.php
 | src/Controllers/ | Auth, Catalogue, Commande, Avis, Contact, Admin |
 | sql/             | schema.sql + data.sql                           |
 | bin/             | sync-mongo.php, create-admin.php                |
+| tools/           | import-photos-blob.php, met les photos en base  |
 
 
 ## Routes
@@ -107,7 +109,7 @@ php bin/create-admin.php
 | POST /avis                       | Donner un avis           |
 | POST /contact                    | Envoyer un message       |
 | GET /admin/stats/menus           | Voir le graphique        |
-
+| GET /image.php?fichier=...       | Voir une photo de menu   |
 
 ## Règles
 
@@ -142,16 +144,17 @@ php bin/create-admin.php
 
 ## Déploiement
 
-| Étape | On fait quoi                                |
-|  ---  | ------------------------------------------- |
-| 1     | Créer MySQL, importer schema.sql + data.sql |
-| 2     | Créer MongoDB                               |
-| 3     | Remplir les variables sur l'hébergeur       |
-| 4     | Déployer, composer install --no-dev         |
-| 5     | Créer le compte admin                       |
-| 6     | Tester l'API en ligne                       |
+| Étape | On fait quoi                                       |
+|  ---  | -------------------------------------------------- |
+| 1 | Créer MySQL, importer schema.sql + data.sql |
+| 2 | Importer les photos : php tools/import-photos-blob.php |
+| 3 | Créer MongoDB                                          |
+| 4 | Remplir les variables sur l'hébergeur                  |
+| 5 | Déployer, composer install --no-dev                    |
+| 6 | Créer le compte admin                                  |
+| 7 | Tester l'API en ligne                                  |
 
-Hébergeur : _à compléter_
+Hébergeur : Railway, pour le back, MySQL et MongoDB. Déploiement automatique à chaque push sur main.
 
 ## Documents
 
