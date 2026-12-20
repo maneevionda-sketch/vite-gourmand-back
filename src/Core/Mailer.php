@@ -1,11 +1,12 @@
 <?php
+
 declare(strict_types=1);
 
 namespace App\Core;
 
 use PHPMailer\PHPMailer\PHPMailer;
 
-//MAIL_MODE=log , le mail est écrit dans var/mails (dev) / MAIL_MODE=smtp : envoi réel avec PHPMailer
+//MAIL_MODE=log , le mail est écrit dans var/mails (dev) / MAIL_MODE=brevo : envoi réel par l'API HTTP de Brevo / MAIL_MODE=smtp : envoi réel avec PHPMailer
 final class Mailer
 {
     private static function nettoyer(string $t): string
@@ -20,6 +21,36 @@ final class Mailer
         $sujet = self::nettoyer($sujet);
         $from = Env::get('MAIL_FROM', 'no-reply@vite-gourmand.fr');
         try {
+            if (Env::get('MAIL_MODE', 'log') === 'brevo') {
+                $corps = [
+                    'sender' => ['name' => 'Vite & Gourmand', 'email' => $from],
+                    'to' => [['email' => $to]],
+                    'subject' => $sujet,
+                    'textContent' => $texte,
+                ];
+                if ($replyTo !== null) {
+                    $corps['replyTo'] = ['email' => self::nettoyer($replyTo)];
+                }
+                $ch = curl_init('https://api.brevo.com/v3/smtp/email');
+                curl_setopt_array($ch, [
+                    CURLOPT_POST => true,
+                    CURLOPT_HTTPHEADER => [
+                        'accept: application/json',
+                        'content-type: application/json',
+                        'api-key: ' . Env::get('BREVO_API_KEY'),
+                    ],
+                    CURLOPT_POSTFIELDS => json_encode($corps),
+                    CURLOPT_RETURNTRANSFER => true,
+                    CURLOPT_TIMEOUT => 10,
+                ]);
+                $rep = curl_exec($ch);
+                $code = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+                curl_close($ch);
+                if ($code < 200 || $code >= 300) {
+                    throw new \RuntimeException('Brevo HTTP ' . $code . ' ' . $rep);
+                }
+                return;
+            }
             if (Env::get('MAIL_MODE', 'log') === 'smtp') {
                 $m = new PHPMailer(true);
                 $m->isSMTP();
