@@ -23,6 +23,7 @@ final class Mailer
             if (Env::get('MAIL_MODE', 'log') === 'smtp') {
                 $m = new PHPMailer(true);
                 $m->isSMTP();
+                $m->Timeout = 10;
                 $m->Host = Env::get('SMTP_HOST');
                 $m->Port = (int) Env::get('SMTP_PORT', '587');
                 $m->SMTPAuth = true;
