@@ -144,15 +144,15 @@ php bin/create-admin.php
 
 ## Déploiement
 
-| Étape | On fait quoi                                       |
-|  ---  | -------------------------------------------------- |
-| 1 | Créer MySQL, importer schema.sql + data.sql |
-| 2 | Importer les photos : php tools/import-photos-blob.php |
-| 3 | Créer MongoDB                                          |
-| 4 | Remplir les variables sur l'hébergeur                  |
-| 5 | Déployer, composer install --no-dev                    |
-| 6 | Créer le compte admin                                  |
-| 7 | Tester l'API en ligne                                  |
+| Étape | On fait quoi                                           |
+|  ---  | ------------------------------------------------------ |
+| 1     | Créer MySQL, importer schema.sql + data.sql            |
+| 2     | Importer les photos : php tools/import-photos-blob.php |
+| 3     | Créer MongoDB                                          |
+| 4     | Remplir les variables sur l'hébergeur                  |
+| 5     | Déployer, composer install --no-dev                    |
+| 6     | Créer le compte admin                                  |
+| 7     | Tester l'API en ligne                                  |
 
 Hébergeur : Railway, pour le back, MySQL et MongoDB. Déploiement automatique à chaque push sur main.
 
