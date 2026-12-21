@@ -61,8 +61,9 @@ Le fichier .env n'est jamais sur Git.
 | DB_*         | Pour MySQL                       |
 | MONGO_*      | Pour MongoDB                     |
 | CORS_ORIGIN  | Adresse du front                 |
-| MAIL_MODE    | log en local, smtp en production |
-| SMTP_*       | Pour les mails                   |
+| MAIL_MODE    | log en local, brevo en production |
+| BREVO_API_KEY | Clé API Brevo pour les mails      |
+| MAIL_FROM / MAIL_TO | Expéditeur et destinataire des mails |
 
 ## Base de données
 
@@ -154,7 +155,7 @@ php bin/create-admin.php
 | 6     | Créer le compte admin                                  |
 | 7     | Tester l'API en ligne                                  |
 
-Hébergeur : Railway, pour le back, MySQL et MongoDB. Déploiement automatique à chaque push sur main.
+Hébergeur : Railway, pour le back, MySQL et MongoDB. Déploiement automatique à chaque push sur main. Railway bloque le SMTP sortant sur les offres gratuite et d'essai : les mails partent donc par l'API HTTPS de Brevo (MAIL_MODE=brevo), sans changement de code en cas de migration d'hébergeur.
 
 ## Documents
 
