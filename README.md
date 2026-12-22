@@ -55,18 +55,22 @@ Jamais feature/... directement dans main.
 | 6     | php -S localhost:8000 -t public     |
 
 API sur : http://localhost:8000/api
+Docker importe automatiquement sql/schema.sql puis sql/data.sql au premier démarrage.
 Le fichier .env n'est jamais sur Git.
+
 
 ## Le fichier .env
 
-| Variable            | Elle sert à quoi                            |
-| ------------------- | ------------------------------------------- |
-| DB_*                | Pour MySQL                                  |
-| MONGO_*             | Pour MongoDB                                |
-| CORS_ORIGIN         | Adresse du front                            |
-| MAIL_MODE           | log en local, brevo en production           |
-| BREVO_API_KEY       | Clé API Brevo pour les mails                |
-| MAIL_FROM / MAIL_TO | Expéditeur et destinataire des mails        |
+| Variable            | Elle sert à quoi                                                 |
+| ------------------- | ---------------------------------------------------------------- |
+| DB_*                | Pour MySQL                                                       |
+| MONGO_*             | Pour MongoDB                                                     |
+| CORS_ORIGIN         | Adresse du front autorisée à appeler l'API                       |
+| FRONT_URL           | Adresse du front, pour les liens dans les mails                  |
+| MAIL_MODE           | log en local, brevo en production, smtp si l'hébergeur le permet |
+| BREVO_API_KEY       | Clé API Brevo pour les mails                                     |
+| MAIL_FROM / MAIL_TO | Expéditeur et destinataire des mails                             |
+| SMTP_*              | Pour les mails en SMTP (si MAIL_MODE=smtp)                       |
 
 ## Base de données
 
@@ -83,6 +87,11 @@ Le fichier .env n'est jamais sur Git.
 | Administrateur (José) | admin@vite-gourmand.fr   |
 | Employé (Camille)     | employe@vite-gourmand.fr |
 | Utilisateur (Sophie)  | client@vite-gourmand.fr  |
+
+Les mots de passe sont donnés dans le manuel d'utilisation.
+
+Le compte admin ne se crée pas sur le site, seulement avec :
+php bin/create-admin.php
 
 
 Le compte admin ne se crée pas sur le site, seulement avec :
@@ -117,18 +126,17 @@ php bin/create-admin.php
 
 ## Règles
 
-| Règle              | C'est quoi                                                      |
-| ------------------ | --------------------------------------------------------------- |
-| Inscription        | Le rôle est toujours « utilisateur »                            |
-| Mot de passe       | 10 caractères, majuscule, minuscule, chiffre, caractère spécial |
-| Prix               | Toujours recalculé par le serveur                               |
-| Réduction          | -10 % si 5 personnes de plus que le minimum                     |
-| Livraison          | Gratuite à Bordeaux, sinon 5 € + 0,59 €/km                      |
-| Client             | Peut modifier / annuler tant que c'est « en attente »           |
-| Employé            | Change les statuts dans l'ordre                                 |
-| Annulation employé | Mode de contact + motif obligatoires                            |
-| Mails              | Retour de matériel, commande terminée, annulation               |
-
+| Règle              | C'est quoi                                                                                                           |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------- |
+| Inscription        | Le rôle est toujours « utilisateur »                                                                                 |
+| Mot de passe       | 10 caractères, majuscule, minuscule, chiffre, caractère spécial                                                      |
+| Prix               | Toujours recalculé par le serveur                                                                                    |
+| Réduction          | -10 % si 5 personnes de plus que le minimum                                                                          |
+| Livraison          | Gratuite à Bordeaux, sinon 5 € + 0,59 €/km                                                                           |
+| Client             | Peut modifier / annuler tant que c'est « en attente »                                                                |
+| Employé            | Change les statuts dans l'ordre                                                                                      |
+| Annulation employé | Mode de contact + motif obligatoires                                                                                 |
+| Mails              | Bienvenue, confirmation de commande, mot de passe oublié, contact, retour de matériel, commande terminée, annulation |
 ## Sécurité
 
 | Point               | C'est quoi |
