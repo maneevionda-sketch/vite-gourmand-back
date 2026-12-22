@@ -60,8 +60,7 @@ INSERT INTO utilisateur (id, email, password_hash, nom, prenom, gsm, adresse, cp
 (1, 'admin@vite-gourmand.fr', '$2y$12$ynExgcrQriqIYUrK8hNKj.6x3ZLFklvwUbACwQQCt03tvN6Ozrzka', 'Martin', 'José', '06 12 34 56 78', '12 cours de l''Intendance', '33000', 'Bordeaux', 'France', 3, 1),
 (2, 'employe@vite-gourmand.fr', '$2y$12$cWAm47DaRy68Pd4vQaxZ3uaydE6ewuYumEi9aTktdEOS73XlGJvzC', 'Bernard', 'Camille', '06 12 34 56 78', '12 cours de l''Intendance', '33000', 'Bordeaux', 'France', 2, 1),
 (3, 'client@vite-gourmand.fr', '$2y$12$c9CfId8fdak2XvlqEvHg9eZpoYJl6eM8kHglXtyAl1pyLJYIferrS', 'Durand', 'Sophie', '06 12 34 56 78', '12 cours de l''Intendance', '33000', 'Bordeaux', 'France', 1, 1),
-(4, 'marc@example.fr', '$2y$12$zVIaMz00kLxlAHGbFDbOius/1C.5aogEN96lc3JLgx2k390dxmd3O', 'Lefebvre', 'Marc', '06 12 34 56 78', '12 cours de l''Intendance', '33000', 'Bordeaux', 'France', 1, 1),
-(5, 'employe2@vite-gourmand.fr', '$2y$12$R42GI0yI8qWj0YRV0zFJsOxjEKVnanMX1Ks885HJ1olhXcVeL6voS', '', 'Melisa', '', '', '', '', 'France', 2, 1);
+(4, 'marc@example.fr', '$2y$12$zVIaMz00kLxlAHGbFDbOius/1C.5aogEN96lc3JLgx2k390dxmd3O', 'Lefebvre', 'Marc', '06 12 34 56 78', '12 cours de l''Intendance', '33000', 'Bordeaux', 'France', 1, 1);
 
 INSERT INTO commande (id, numero, utilisateur_id, menu_id, menu_titre, date_commande, date_prestation, heure_livraison, adresse, cp, ville, km, nombre_personne, pret_materiel, prix_menu, reduction, prix_livraison, total, statut) VALUES
 (1, 'VG-2026-001', 3, 1, 'Menu Classique Bordelais', '2026-10-02 09:00:00', '2026-10-10', '12:00', '12 cours de l''Intendance', '33000', 'Bordeaux', 0, 8, 0, 120, 0, 0, 120, 'terminée'),
@@ -69,6 +68,7 @@ INSERT INTO commande (id, numero, utilisateur_id, menu_id, menu_titre, date_comm
 (3, 'VG-2026-003', 3, 6, 'Menu Cocktail Événement', '2026-11-12 10:00:00', '2026-11-28', '12:00', '12 cours de l''Intendance', '33000', 'Bordeaux', 0, 25, 0, 325, 32.5, 0, 292.5, 'en préparation'),
 (4, 'VG-2026-004', 4, 3, 'Menu Noël Végétarien', '2026-09-05 09:00:00', '2026-09-18', '12:00', '12 cours de l''Intendance', '33000', 'Bordeaux', 0, 6, 0, 110, 0, 0, 110, 'terminée'),
 (5, 'VG-2026-005', 4, 7, 'Menu Végétarien du Marché', '2026-10-15 09:00:00', '2026-10-20', '12:00', '12 cours de l''Intendance', '33000', 'Bordeaux', 0, 4, 0, 64, 0, 0, 64, 'terminée');
+
 INSERT INTO commande_suivi (commande_id, statut, date_statut) VALUES
 (1, 'en attente', '2026-10-02 09:00:00'),
 (1, 'accepté', '2026-10-02 10:00:00'),
@@ -92,6 +92,7 @@ INSERT INTO commande_suivi (commande_id, statut, date_statut) VALUES
 (5, 'en cours de livraison', '2026-10-20 11:00:00'),
 (5, 'livré', '2026-10-20 12:00:00'),
 (5, 'terminée', '2026-10-20 18:00:00');
+
 INSERT INTO avis (id, commande_id, utilisateur_id, note, commentaire, date_avis, statut) VALUES
-(1, 4, 4, 5, 'Un repas de fête délicieux, tout le monde a adoré le chapon !', '2026-09-19 12:00:00', 'valide'),
+(1, 4, 4, 5, 'Un repas de fête délicieux, le risotto aux champignons était excellent !', '2026-09-19 12:00:00', 'valide'),
 (2, 5, 4, 4, 'Très bon, livraison à l''heure. Un peu plus de dessert serait parfait.', '2026-10-21 12:00:00', 'valide');

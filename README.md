@@ -9,7 +9,8 @@ C'est pour le traiteur Julie et José, à Bordeaux.
 | ----------------- | --------------------------------------------------------------------------------- |
 | API en ligne      | https://vite-gourmand-back-production.up.railway.app                              |
 | Site en ligne     | https://vite-gourmand-front-six.vercel.app                                        |
-| Dépôt front-end   | https://github.com/maneevionda-sketch/vite-gourmand-front.git                     |
+| Dépôt back-end    | https://github.com/maneevionda-sketch/vite-gourmand-back                          |
+| Dépôt front-end   | https://github.com/maneevionda-sketch/vite-gourmand-front                         |
 | Gestion de projet | https://trello.com/b/Pbu2uLdf/developpement-du-site-vite-gourmand                 |
 | Maquette Figma    | https://www.figma.com/proto/ZkJjnfrUHe1b76mjhjsjln/Vite---Gourmand?node-id=3311-2 |
 
@@ -33,37 +34,39 @@ Jamais feature/... directement dans main.
 
 ## Avec quoi c'est fait
 
-| Outil     | Pourquoi                                       |
-| --------- | ---------------------------------------------- |
-| PHP + PDO | Pour coder l'API                               |
-| MySQL     | Pour les menus, plats, commandes, utilisateurs |
-| MongoDB   | Pour les stats des commandes                   |
-| PHPMailer | Pour envoyer les mails                         |
-| Docker    | Pour avoir les mêmes bases partout             |
+| Outil     | Pourquoi                                         |
+| --------- | ------------------------------------------------ |
+| PHP + PDO | Pour coder l'API                                 |
+| MySQL     | Pour les menus, plats, commandes, utilisateurs   |
+| MongoDB   | Pour les stats des commandes                     |
+| Brevo     | Pour envoyer les mails en ligne (API HTTPS)      |
+| PHPMailer | Pour les mails en SMTP, si l'hébergeur le permet |
+| Docker    | Pour avoir les mêmes bases partout               |
 
 ## Lancer en local
 
-| Étape | On fait quoi                    |
-| ----- | ------------------------------- |
-| 1     | cp .env.example .env            |
-| 2     | composer install                |
-| 3     | docker compose up -d            |
-| 4     | php bin/sync-mongo.php          |
-| 5     | php -S localhost:8000 -t public |
+| Étape | On fait quoi                        |
+| ----- | ----------------------------------- |
+| 1     | cp .env.example .env                |
+| 2     | composer install                    |
+| 3     | docker compose up -d                |
+| 4     | php bin/sync-mongo.php              |
+| 5     | php tools/import-photos-blob.php    |
+| 6     | php -S localhost:8000 -t public     |
 
 API sur : http://localhost:8000/api
 Le fichier .env n'est jamais sur Git.
 
 ## Le fichier .env
 
-| Variable     | Elle sert à quoi                 |
-| ------------ | -------------------------------- |
-| DB_*         | Pour MySQL                       |
-| MONGO_*      | Pour MongoDB                     |
-| CORS_ORIGIN  | Adresse du front                 |
-| MAIL_MODE    | log en local, brevo en production |
-| BREVO_API_KEY | Clé API Brevo pour les mails      |
-| MAIL_FROM / MAIL_TO | Expéditeur et destinataire des mails |
+| Variable            | Elle sert à quoi                            |
+| ------------------- | ------------------------------------------- |
+| DB_*                | Pour MySQL                                  |
+| MONGO_*             | Pour MongoDB                                |
+| CORS_ORIGIN         | Adresse du front                            |
+| MAIL_MODE           | log en local, brevo en production           |
+| BREVO_API_KEY       | Clé API Brevo pour les mails                |
+| MAIL_FROM / MAIL_TO | Expéditeur et destinataire des mails        |
 
 ## Base de données
 
