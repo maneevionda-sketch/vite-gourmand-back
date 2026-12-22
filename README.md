@@ -56,6 +56,7 @@ Jamais feature/... directement dans main.
 
 API sur : http://localhost:8000/api
 Docker importe automatiquement sql/schema.sql puis sql/data.sql au premier démarrage.
+Les photos sont importées depuis ../vite-gourmand-front/assets/images : clone donc aussi le front à côté du back, ou définis UPLOAD_DIR dans le .env.
 Le fichier .env n'est jamais sur Git.
 
 
